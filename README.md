@@ -4,6 +4,9 @@ An end-to-end analytics pipeline over **32,000,204 movie ratings**. It bulk-load
 transforms them into a validated 3NF PostgreSQL database, analyzes them in SQL, and publishes a small
 star schema of summary views ready for a BI tool.
 
+> **Data:** [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) from GroupLens Research. The files
+> are not stored in this repository; download them from that page (239 MB zip, about 1 GB unzipped).
+
 ## Architecture
 
 ```mermaid
