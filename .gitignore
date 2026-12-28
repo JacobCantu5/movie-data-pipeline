@@ -1,0 +1,12 @@
+# Raw/derived data never goes in Git (MovieLens license: no redistribution)
+data/
+*.zip
+*.csv
+# Secrets
+.env
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/
+# Pipeline run logs
+logs/
