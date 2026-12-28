@@ -23,6 +23,8 @@ between 21:19 and 21:55**. Earlier timings are not used anywhere.
 | 9 analysis queries | 07_analysis.sql | 1 min 8 s |
 | **Total** | | **32 min 1 s** |
 
+Added later and not in the total: `09_rating_drop.sql` took 73 s and 79 s in two separate runs on 2026-12-28.
+
 Results of this run: validation 39 PASS / 1 WARN / 0 FAIL, and the analysis output is identical, line for line,
 to `docs/results/07_analysis_output.txt` from the original build (ignoring timing lines).
 Database size after the full build: 5,460 MB (plus about 1.2 GB for the zip and the extracted CSVs).

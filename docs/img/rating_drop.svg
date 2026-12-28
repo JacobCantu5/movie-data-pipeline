@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 450" width="860" height="450" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="t">Overall average rating and average per person, 2010 to 2022</title>
+<desc id="d">From 2013 to 2022 the overall average fell from 3.65 to 3.50, while the average per person rose from 3.72 to 3.77. Most of the per-person rise is a jump in 2015.</desc>
+<rect width="860" height="450" fill="#ffffff"/>
+<text x="24.0" y="36.0" font-size="19" fill="#191919" text-anchor="start" font-weight="600">The overall rating fell from 2013 to 2022. The average person&#8217;s did not.</text>
+<text x="24.0" y="60.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Average MovieLens rating by year, two ways of counting (scale is 0.5 to 5 stars)</text>
+<line x1="56" x2="640" y1="388.0" y2="388.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="392.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.4</text>
+<line x1="56" x2="640" y1="332.8" y2="332.8" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="336.8" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.5</text>
+<line x1="56" x2="640" y1="277.6" y2="277.6" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="281.6" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.6</text>
+<line x1="56" x2="640" y1="222.4" y2="222.4" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="226.4" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.7</text>
+<line x1="56" x2="640" y1="167.2" y2="167.2" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="171.2" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.8</text>
+<line x1="56" x2="640" y1="112.0" y2="112.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="46.0" y="116.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3.9</text>
+<text x="56.0" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2010</text>
+<text x="153.3" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2012</text>
+<text x="250.7" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2014</text>
+<text x="348.0" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2016</text>
+<text x="445.3" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2018</text>
+<text x="542.7" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2020</text>
+<text x="640.0" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2022</text>
+<line x1="299.3" x2="299.3" y1="104" y2="388" stroke="#b5b5b5" stroke-width="1"/>
+<text x="299.3" y="96.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2015: active users doubled (7,101 to 15,661)</text>
+<polyline points="56.0,255.7 104.7,244.5 153.3,225.8 202.0,213.4 250.7,215.6 299.3,168.2 348.0,184.1 396.7,183.4 445.3,184.9 494.0,163.6 542.7,146.8 591.3,164.5 640.0,185.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="202.0" cy="213.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="185.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="56.0,314.0 104.7,298.5 153.3,272.6 202.0,252.5 250.7,271.2 299.3,300.1 348.0,312.7 396.7,306.1 445.3,293.8 494.0,289.2 542.7,278.3 591.3,287.1 640.0,333.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="202.0" cy="252.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="333.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="202.0" y="201.4" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">3.72</text>
+<text x="202.0" y="276.5" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">3.65</text>
+<text x="656.0" y="186.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">3.77  Average per person</text>
+<text x="656.0" y="204.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">every user counts once</text>
+<text x="656.0" y="334.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">3.50  Overall average</text>
+<text x="656.0" y="352.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">every rating counts once</text>
+<text x="24.0" y="436.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">The vertical axis starts at 3.4, not 0. Data: MovieLens 32M, GroupLens. Source: sql/09_rating_drop.sql</text>
+</svg>

@@ -1,4 +1,6 @@
-# Findings (Phase 1)
+# Findings
+
+> The follow-up question, *why* the average fell from 2013 to 2022, is answered in [rating_drop.md](rating_drop.md).
 
 Source: `sql/07_analysis.sql`, output saved in `docs/results/07_analysis_output.txt` (run 2026-12-23).
 All averages are weighted by rating count. "Full years" = 1996-2022. 1995 (4 ratings) and
@@ -30,7 +32,7 @@ What the data supports saying:
 
 What it does **not** support: "ratings have been declining for years" as a general statement.
 
-Context, not causes (Phase 2 tests these):
+Context, not causes ([rating_drop.md](rating_drop.md) tests these):
 - In 2015 volume tripled (518,537 → 1,743,866 ratings; active users 7,101 → 15,661), so the users
   doing the rating changed. The average fell in the two years after.
 - Heavy raters rate lower: users with 1,000+ ratings average 3.23, users with 20-49 ratings average 3.76 (Q9).

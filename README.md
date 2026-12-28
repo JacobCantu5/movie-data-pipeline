@@ -7,6 +7,18 @@ star schema of summary views ready for a BI tool.
 > **Data:** [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) from GroupLens Research. The files
 > are not stored in this repository; download them from that page (239 MB zip, about 1 GB unzipped).
 
+## Key finding: the average rating fell, but the typical user didn't get harsher
+
+![Overall average vs average per person, 2010 to 2022](docs/img/rating_drop.svg)
+
+The overall average rating fell 4% from 2013 to 2022 (3.65 to 3.50), while the average *per person* rose
+slightly (3.72 to 3.77). **Two-thirds of the fall came from 272 very active users, under 3% of the total**, who
+doubled their share of all ratings and rated more harshly. Counting at most 100 ratings per person shrinks the
+fall from 0.146 to 0.028 stars.
+
+**Recommendation:** report the average per person next to the overall average, and limit how much one user can count.
+The full write-up includes the tests where this finding weakens or breaks: [docs/rating_drop.md](docs/rating_drop.md).
+
 ## Architecture
 
 ```mermaid
@@ -17,7 +29,7 @@ flowchart LR
     C --> V{04_validation.sql<br/>40 checks}
     C -->|06_views.sql| M[materialized views<br/>pre-aggregated]
     M -->|06b_bi_layer.sql| BI[bi.* star schema<br/>~0.8M rows]
-    C -->|07_analysis.sql| F[findings]
+    C -->|07_analysis.sql<br/>09_rating_drop.sql| F[findings]
 ```
 
 | Layer | What it holds | Built by |
@@ -46,7 +58,7 @@ Data model: see the ERD in [docs/erd.md](docs/erd.md). Seven tables: `users`, `m
 - Film-Noir (3.92) and War (3.79) are rated highest but are small genres. Horror (3.30) and Comedy (3.43) are rated lowest.
 - Top movie among those with at least 9,263 ratings (the 99th percentile): *The Shawshank Redemption*, 4.40 from 102,929 ratings.
 
-**Pipeline** ([docs/timings.md](docs/timings.md)): a clean clone rebuilds everything from the raw files in **32 min** following only this README. A benchmark showed that loading first and building keys and indexes afterwards was **8.6× faster** than loading into an indexed table (12.1 s vs 104.6 s for 2M rows).
+**Pipeline** ([docs/timings.md](docs/timings.md)): a clean clone rebuilds everything from the raw files in **32 min** following only this README (measured before `09_rating_drop.sql` was added; it takes about 75 s more). A benchmark showed that loading first and building keys and indexes afterwards was **8.6× faster** than loading into an indexed table (12.1 s vs 104.6 s for 2M rows).
 
 ## How to run it
 
@@ -87,7 +99,7 @@ bash scripts/make_sample.sh                 # small test set in data/sample
 bash scripts/run_pipeline.sh data/sample    # quick test run (count checks FAIL by design on the sample)
 bash scripts/run_pipeline.sh                # full run on data/raw/ml-32m
 ```
-The script runs `01` to `07` in order, logs each step to `logs/`, stops on the first error, and fails
+The script runs `01` to `07` and then `09` in order, logs each step to `logs/`, stops on the first error, and fails
 if validation has a FAIL. Each run rebuilds `staging` and `ref` from scratch.
 
 ## Repository layout
@@ -101,9 +113,10 @@ sql/05_indexes.sql          PKs, unique keys, FKs, secondary indexes (after load
 sql/06_views.sql            materialized summary views
 sql/06b_bi_layer.sql        bi star schema for reporting tools
 sql/07_analysis.sql         9 business questions (CTEs, window functions, joins, subqueries, CASE)
+sql/09_rating_drop.sql      why the average fell: mix vs rate split, robustness tests, self-checks
 sql/bench/                  load-order benchmark (indexes before vs after load)
-scripts/                    profile, sample builder, pipeline runner
-docs/                       ERD, data profile, validation, findings, timings, query output
+scripts/                    profile, sample builder, pipeline runner, chart
+docs/                       rating-drop write-up, ERD, data profile, validation, findings, timings, query output
 ```
 
 ## Limitations
@@ -111,7 +124,8 @@ docs/                       ERD, data profile, validation, findings, timings, qu
   every user in the dataset rated at least 20 movies. Results describe this community, not audiences in general.
 - **Rating year is when the rating was made**, not when the film was released. A change in yearly
   averages can come from who is rating, or which films they rate, rather than from opinions changing.
-  These causes are not separated in Phase 1.
+  [docs/rating_drop.md](docs/rating_drop.md) separates
+  these for 2013 to 2022, but shows where the change came from, not why.
 - 1995 (4 ratings) and 2023 (data ends 13 October) are partial years and excluded from trends.
 - 617 movies have no release year (no trailing "(YYYY)" in the title), and 7,080 movies have no genre.
 - Genres overlap: a movie with three genres counts in all three, so genre totals exceed the overall total.

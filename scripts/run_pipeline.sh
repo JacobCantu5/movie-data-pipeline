@@ -41,6 +41,7 @@ run_step 05_indexes        sql/05_indexes.sql
 run_step 06_views          sql/06_views.sql
 run_step 06b_bi_layer      sql/06b_bi_layer.sql
 run_step 07_analysis       sql/07_analysis.sql
+run_step 09_rating_drop    sql/09_rating_drop.sql
 
 grep -E '^\s*(PASS|WARN|FAIL)\s*\|' "$LOGDIR/04_validation.log" | tee -a "$SUMMARY"
 if grep -qE '\| FAIL\s*$' "$LOGDIR/04_validation.log"; then
